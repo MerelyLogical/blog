@@ -37,7 +37,8 @@ export default {
   "garden": {
     title: "Garden",
     items: {
-      "families": { title: "Families" },
+      "tree": { title: "Family tree" },
+      "families": { title: "Notes" },
       "log": { title: "Log" },
     },
   },
@@ -46,29 +47,21 @@ export default {
   },
   "playground": {
     title: "Playground",
-    // type: "page",
-    // theme: {
-    //   pagination: false // Hide pagination on this page
-    // },
     items: {
-      "--maths":   { type: "separator", title: "Maths & Time" },
       "clocks":    { title: "Clocks" },
       "moment":    { title: "A Moment of Time" },
       "picalc":    { title: "π Calculator" },
       "ecalc":     { title: "e Calculator" },
-      "--maps":    { type: "separator", title: "Maps & Grids" },
       "hex":       { title: "Hexagonal Grid" },
       "hex2":      { title: "Hexagonal Grid Pathfinding" },
       "mapgen":    { title: "Random Map Pathfinding" },
       "terrain":   { title: "Hex Terrain Generation" },
-      "--sims":    { type: "separator", title: "Simulations" },
       "physics":   { title: "Physics Engine" },
       "foodchain": { title: "Food Chain" },
       "marketsim": { title: "Stock Market Simulator" },
       "aifight":   { title: "AI Arena" },
       "buyvsrent": { title: "Buy vs Rent Calculator"},
       "lift":      { title: "Lift Simulator" },
-      "--lang":    { type: "separator", title: "Language & Music" },
       "dakuten":   { title: "Dakuten" },
       "aruaru":    { title: "Aruaru Quiz" },
       "pinyin":    { title: "Pinyin Chart" },
