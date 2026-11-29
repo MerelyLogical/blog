@@ -63,6 +63,7 @@ export default {
       "terrain":   { title: "Hex Terrain Generation" },
       "--sims":    { type: "separator", title: "Simulations" },
       "physics":   { title: "Physics Engine" },
+      "foodchain": { title: "Food Chain" },
       "marketsim": { title: "Stock Market Simulator" },
       "aifight":   { title: "AI Arena" },
       "buyvsrent": { title: "Buy vs Rent Calculator"},

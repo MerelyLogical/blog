@@ -59,6 +59,7 @@ class Point {
 }
 
 type SimFlags = {
+    idealgas: boolean;
     heater: boolean;
     freezer: boolean;
     wrap: boolean;
@@ -67,6 +68,7 @@ type SimFlags = {
 };
 
 const FLAG_LABELS: { key: keyof SimFlags; label: string }[] = [
+    { key: 'idealgas',    label: 'Ideal gas' },
     { key: 'heater',      label: 'Heater' },
     { key: 'freezer',     label: 'Freezer' },
     { key: 'wrap',        label: 'Wrap walls' },
@@ -93,7 +95,7 @@ function movePoint(
     accums: Accums,
     ctx: CanvasRenderingContext2D,
 ) {
-    const { heater, freezer, wrap, elasticwall, gravity } = flags;
+    const { idealgas, heater, freezer, wrap, elasticwall, gravity } = flags;
 
     if (heater) {
         pt.u += (Math.random()-0.5) * BROWNIAN_V;
@@ -105,9 +107,11 @@ function movePoint(
     if (input.up)    { pt.v -= ARROW_ACC; }
     if (input.down)  { pt.v += ARROW_ACC; }
 
-    const tempdist = Math.sqrt((pt.tx-pt.x)**2 + (pt.ty-pt.y)**2);
-    pt.u += (pt.tx - pt.x) * tempdist * TARGET_V;
-    pt.v += (pt.ty - pt.y) * tempdist * TARGET_V;
+    if (!idealgas) {
+        const tempdist = Math.sqrt((pt.tx-pt.x)**2 + (pt.ty-pt.y)**2);
+        pt.u += (pt.tx - pt.x) * tempdist * TARGET_V;
+        pt.v += (pt.ty - pt.y) * tempdist * TARGET_V;
+    }
 
     pt.x += pt.u;
     pt.y += pt.v;
@@ -223,6 +227,7 @@ function drawBorder(ctx: CanvasRenderingContext2D) {
 export default function PhysicsCanvas() {
     // controls
     const [flags, setFlags] = useState<SimFlags>({
+        idealgas: false,
         heater: false,
         freezer: false,
         wrap: false,
