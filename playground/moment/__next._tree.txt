@@ -1,7 +1,7 @@
 :HL["/_next/static/chunks/2f0kkf4md3h_s.css","style"]
-:HL["/_next/static/chunks/2o7m6-5hn933z.css","style"]
+:HL["/_next/static/chunks/3rmz9toowr2-5.css","style"]
 :HL["/images/Flag_HUN_Anjou.png","image"]
 :HL["/images/logo.jpg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"playground/moment","s":[]},"h":64,"c":"$Q2"}]]
-0:{"b":"WNeUy7R6Xjo6YDXW23t4p","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Vmck4NVV3slfXLkvxua8F","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
