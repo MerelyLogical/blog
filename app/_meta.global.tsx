@@ -37,7 +37,8 @@ export default {
   "garden": {
     title: "Garden",
     items: {
-      "families": { title: "Families" },
+      "tree": { title: "Family tree" },
+      "families": { title: "Notes" },
       "log": { title: "Log" },
     },
   },
@@ -46,10 +47,6 @@ export default {
   },
   "playground": {
     title: "Playground",
-    // type: "page",
-    // theme: {
-    //   pagination: false // Hide pagination on this page
-    // },
     items: {
       "--maths":   { type: "separator", title: "Maths & Time" },
       "clocks":    { title: "Clocks" },

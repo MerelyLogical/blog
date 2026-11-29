@@ -344,6 +344,46 @@ html[data-theme='dark'] .app-input::placeholder {
   margin-top: 1rem;
 }
 
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.playground-card {
+  padding: 1.25rem;
+  border: 1px solid var(--app-card-border);
+  border-radius: 5px;
+  background: var(--app-card-bg);
+  box-shadow: var(--app-card-shadow);
+}
+
+.playground-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.playground-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.playground-links .app-button {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  box-shadow: none;
+}
+
+@media (max-width: 700px) {
+  .playground-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .recent li {
   display: contents;
 }
