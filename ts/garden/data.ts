@@ -97,6 +97,6 @@ export const NAMES: Record<string, Name | undefined> = {
     'Brassica rapa':        { ja: 'チンゲンサイ',               kanji: '青梗菜',         page: 'チンゲンサイ',         zh: '青菜'            },
     'Fragaria vesca':       { ja: 'エゾヘビイチゴ',             kanji: '蝦夷蛇苺',                                     zh: '野草莓'            },
     'Allium sativum':       { ja: 'ニンニク',                   kanji: '大蒜',           page: 'ニンニク',             zh: '大蒜'              },
-    'Allium cepa':          { ja: 'アオネギ',                   kanji: '青葱',                                              zh: '青葱',             zhPage: null },
+    'Allium cepa':          { ja: '葉タマネギ',                 kanji: '葉玉葱',         page: 'タマネギ',             zh: '洋葱'              },
     'Allium fistulosum':    { ja: 'ネギ',                       kanji: '葱',             page: 'ネギ',                 zh: '葱'                },
 };
