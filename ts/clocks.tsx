@@ -75,8 +75,27 @@ function toTkyh(h) {
 }
 
 
+// dawn/dusk for the local day containing d, offset by `shift` days, cached per day
+// use lat, lng and height of Kyōto (35.02N, 135.76E, 47m) to avoid asking for location
+const sunCache = new Map<string, { dawn: number; dusk: number }>();
+
+function sun(d: Date, shift = 0) {
+    const noon = new Date(d);
+    noon.setDate(noon.getDate() + shift);
+    noon.setHours(12, 0, 0, 0);
+    const off = noon.getTimezoneOffset();
+    const key = `${noon.getFullYear()}-${noon.getMonth()}-${noon.getDate()}/${off}`;
+    let hit = sunCache.get(key);
+    if (!hit) {
+        const t = SunCalcGetTimes(noon, 35.02, off / 60 * (-15) + 0.76, 47);
+        hit = { dawn: t.dawn.getTime(), dusk: t.dusk.getTime() };
+        if (sunCache.size > 8) sunCache.clear();
+        sunCache.set(key, hit);
+    }
+    return hit;
+}
+
 // input is Date and form
-// TODO: stop calculating dawn/dusk time every tick
 function toEdo(today, form) {
     if (form === 'j') {
         var daylut = ['明け六つ', '六つ半', '朝五つ', '五つ半', '昼四つ', '四つ半', '真昼九つ', '九つ半', '昼八つ', '八つ半', '夕七つ', '七つ半'],
@@ -87,36 +106,16 @@ function toEdo(today, form) {
     } else {
         return "unrecognised form";
     }
-    // use lat, lng and height of Kyōto (35.02N, 135.76E, 47m) to avoid asking for location
-    var fakeLng = today.getTimezoneOffset() / 60 * (-15) + 0.76,
-    times = SunCalcGetTimes(today, 35.02, fakeLng, 47),
-    dawn = times.dawn,
-    dusk = times.dusk,
-    todayMs = today.getTime(),
-    dawnMs = dawn.getTime(),
-    duskMs = dusk.getTime();
-    if (today < dawn) {
-        var ytd = new Date();
-        ytd.setDate(today.getDate() - 1);
-        var timesYtd = SunCalcGetTimes(ytd, 35.02, fakeLng, 47),
-        duskYtd = timesYtd.dusk,
-        duskYtdMs = duskYtd.getTime(),
-        hourLength = (dawnMs - duskYtdMs) / 12,
-        hoursSinceDusk = (todayMs - duskYtdMs) / hourLength;
-        return nightlut[Math.floor(hoursSinceDusk)];
-    } else if (today < dusk) {
-        var hourLength = (duskMs - dawnMs) / 12,
-        hoursSinceDawn = (todayMs - dawnMs) / hourLength;
-        return daylut[Math.floor(hoursSinceDawn)];
+    const now = today.getTime();
+    const { dawn, dusk } = sun(today);
+    if (now < dawn) {
+        const prev = sun(today, -1).dusk;
+        return nightlut[Math.floor((now - prev) / ((dawn - prev) / 12))];
+    } else if (now < dusk) {
+        return daylut[Math.floor((now - dawn) / ((dusk - dawn) / 12))];
     } else {
-        var tmr = new Date();
-        tmr.setDate(today.getDate() + 1);
-        var timesTmr = SunCalcGetTimes(tmr, 35.02, fakeLng, 47),
-        dawnTmr = timesTmr.dawn,
-        dawnTmrMs = dawnTmr.getTime(),
-        hourLength = (dawnTmrMs - duskMs) / 12,
-        hoursSinceDusk = (todayMs - duskMs) / hourLength;
-        return nightlut[Math.floor(hoursSinceDusk)];
+        const next = sun(today, 1).dawn;
+        return nightlut[Math.floor((now - dusk) / ((next - dusk) / 12))];
     }
 }
 
